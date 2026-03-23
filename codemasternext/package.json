@@ -1,0 +1,23 @@
+{
+  "name": "codemasternext",
+  "version": "1.0.0",
+  "description": "CodeMasterNext - Enhanced AI-Powered Coding Agent",
+  "main": "bin/codemasternext.js",
+  "bin": {
+    "codemasternext": "./bin/codemasternext.js",
+    "cmn": "./bin/codemasternext.js"
+  },
+  "keywords": ["ai", "coding-assistant", "developer-tools", "cli", "codemaster"],"author": "marshal0004 <your-email@example.com>",
+  "contributors": [
+    "marshal0004 (CodeMasterNext maintainer)"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marshal0004/CodeMasterNext.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marshal0004/CodeMasterNext/issues"
+  },
+  "homepage": "https://github.com/marshal0004/CodeMasterNext#readme"
+}

@@ -1,0 +1,68 @@
+[package]
+name = "codemasternext-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "codemasternext"
+path = "src/main.rs"
+
+[lib]
+name = "codemasternext_cli"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+clap = { workspace = true, features = ["derive"] }
+clap_complete = { workspace = true }
+codemasternext-app-server = { workspace = true }
+codemasternext-app-server-protocol = { workspace = true }
+codemasternext-app-server-test-client = { workspace = true }
+codemasternext-arg0 = { workspace = true }
+codemasternext-chatgpt = { workspace = true }
+codemasternext-cloud-tasks = { path = "../cloud-tasks" }
+codemasternext-utils-cli = { workspace = true }
+codemasternext-config = { workspace = true }
+codemasternext-core = { workspace = true }
+codemasternext-exec = { workspace = true }
+codemasternext-execpolicy = { workspace = true }
+codemasternext-login = { workspace = true }
+codemasternext-mcp-server = { workspace = true }
+codemasternext-protocol = { workspace = true }
+codemasternext-responses-api-proxy = { workspace = true }
+codemasternext-rmcp-client = { workspace = true }
+codemasternext-state = { workspace = true }
+codemasternext-stdio-to-uds = { workspace = true }
+codemasternext-tui = { workspace = true }
+libc = { workspace = true }
+owo-colors = { workspace = true }
+regex-lite = { workspace = true }
+serde_json = { workspace = true }
+supports-color = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = [
+    "io-std",
+    "macros",
+    "process",
+    "rt-multi-thread",
+    "signal",
+] }
+toml = { workspace = true }
+tracing = { workspace = true }
+tracing-appender = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+codemasternext_windows_sandbox = { package = "codemasternext-windows-sandbox", path = "../windows-sandbox-rs" }
+
+[dev-dependencies]
+assert_cmd = { workspace = true }
+assert_matches = { workspace = true }
+codemasternext-utils-cargo-bin = { workspace = true }
+predicates = { workspace = true }
+pretty_assertions = { workspace = true }
+sqlx = { workspace = true }

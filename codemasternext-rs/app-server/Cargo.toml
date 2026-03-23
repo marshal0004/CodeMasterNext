@@ -1,0 +1,95 @@
+[package]
+name = "codemasternext-app-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "codemasternext-app-server"
+path = "src/main.rs"
+
+[[bin]]
+name = "codemasternext-app-server-test-notify-capture"
+path = "src/bin/notify_capture.rs"
+
+[lib]
+name = "codemasternext_app_server"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+base64 = { workspace = true }
+axum = { workspace = true, default-features = false, features = [
+    "http1",
+    "json",
+    "tokio",
+    "ws",
+] }
+codemasternext-arg0 = { workspace = true }
+codemasternext-cloud-requirements = { workspace = true }
+codemasternext-core = { workspace = true }
+codemasternext-otel = { workspace = true }
+codemasternext-shell-command = { workspace = true }
+codemasternext-utils-cli = { workspace = true }
+codemasternext-utils-pty = { workspace = true }
+codemasternext-backend-client = { workspace = true }
+codemasternext-file-search = { workspace = true }
+codemasternext-chatgpt = { workspace = true }
+codemasternext-login = { workspace = true }
+codemasternext-protocol = { workspace = true }
+codemasternext-app-server-protocol = { workspace = true }
+codemasternext-feedback = { workspace = true }
+codemasternext-rmcp-client = { workspace = true }
+codemasternext-state = { workspace = true }
+codemasternext-utils-absolute-path = { workspace = true }
+codemasternext-utils-json-to-toml = { workspace = true }
+chrono = { workspace = true }
+clap = { workspace = true, features = ["derive"] }
+futures = { workspace = true }
+owo-colors = { workspace = true, features = ["supports-colors"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+time = { workspace = true }
+toml = { workspace = true }
+tokio = { workspace = true, features = [
+    "io-std",
+    "macros",
+    "process",
+    "rt-multi-thread",
+    "signal",
+] }
+tokio-util = { workspace = true }
+tokio-tungstenite = { workspace = true }
+tracing = { workspace = true, features = ["log"] }
+tracing-subscriber = { workspace = true, features = ["env-filter", "fmt", "json"] }
+uuid = { workspace = true, features = ["serde", "v7"] }
+
+[dev-dependencies]
+app_test_support = { workspace = true }
+base64 = { workspace = true }
+axum = { workspace = true, default-features = false, features = [
+    "http1",
+    "json",
+    "tokio",
+] }
+core_test_support = { workspace = true }
+codemasternext-utils-cargo-bin = { workspace = true }
+opentelemetry = { workspace = true }
+opentelemetry_sdk = { workspace = true }
+pretty_assertions = { workspace = true }
+reqwest = { workspace = true, features = ["rustls-tls"] }
+rmcp = { workspace = true, default-features = false, features = [
+    "elicitation",
+    "server",
+    "transport-streamable-http-server",
+] }
+serial_test = { workspace = true }
+tokio-tungstenite = { workspace = true }
+tracing-opentelemetry = { workspace = true }
+wiremock = { workspace = true }
+shlex = { workspace = true }

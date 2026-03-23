@@ -1,0 +1,30 @@
+[package]
+name = "codemasternext-app-server-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "codemasternext_app_server_client"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+codemasternext-app-server = { workspace = true }
+codemasternext-app-server-protocol = { workspace = true }
+codemasternext-arg0 = { workspace = true }
+codemasternext-core = { workspace = true }
+codemasternext-feedback = { workspace = true }
+codemasternext-protocol = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true, features = ["sync", "time", "rt"] }
+toml = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
